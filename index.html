@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 3 - Тест для початкових класів</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f7ff; padding: 30px; }
+        .quiz-box { background: white; padding: 25px; border-radius: 12px; max-width: 450px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .options { margin: 15px 0; }
+        label { display: block; margin-bottom: 8px; cursor: pointer; }
+        button { background: #4a90e2; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #357abd; }
+    </style>
+</head>
+<body>
+    <div class="quiz-box">
+        <h2>Перевір свої знання! </h2>
+        <p id="question">Якого кольору сонце?</p>
+        
+        <form id="kidQuiz">
+            <div class="options">
+                <label><input type="radio" name="kidAnswer" value="Жовте"> Жовте</label>
+                <label><input type="radio" name="kidAnswer" value="Синє"> Синє</label>
+                <label><input type="radio" name="kidAnswer" value="Червоне"> Червоне</label>
+            </div>
+            <button type="button" onclick="checkKidTest()">Відповісти</button>
+        </form>
+        <h3 id="quizFeedback" style="margin-top: 15px;"></h3>
+    </div>
+
+    <script>
+        function checkKidTest() {
+            const form = document.getElementById('kidQuiz');
+            const feedback = document.getElementById('quizFeedback');
+            
+            if (form.kidAnswer.value === "Жовте") {
+                feedback.innerText = "Молодець! Це правильна відповідь! ";
+                feedback.style.color = "green";
+            } else if (form.kidAnswer.value === "") {
+                feedback.innerText = "Обери якусь відповідь!";
+                feedback.style.color = "orange";
+            } else {
+                feedback.innerText = "Ой, спробуй ще раз! Сонце жовте! ";
+                feedback.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
